@@ -31,6 +31,7 @@ const homepageJsonLd = {
         "@type": "PostalAddress",
         addressCountry: "IN",
       },
+      email: site.email,
       sameAs: [
         "https://github.com/fobiddenai",
       ],

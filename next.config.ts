@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         { source: '/', has: [{ type: 'host', value: 'vanik.forbiddenai.in' }], destination: '/tools/vanik' },
+        { source: '/', has: [{ type: 'host', value: 'erd-forge.forbiddenai.in' }], destination: '/tools/erd-forge' },
       ],
       afterFiles: [],
       fallback: [],
@@ -43,6 +44,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The app keeps diagrams in the browser per address, so it must always open on www.
+      {
+        source: '/tools/erd-forge/app/:path*',
+        has: [{ type: 'host', value: '(vanik|erd-forge)\\.forbiddenai\\.in' }],
+        destination: 'https://www.forbiddenai.in/tools/erd-forge/app/:path*',
+        permanent: false,
+      },
       // Redirect bare /tools/erd-forge/app to the index.html
       {
         source: '/tools/erd-forge/app',

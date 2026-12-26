@@ -9,7 +9,8 @@ export function SiteFooter() {
       <div className="frame grid gap-12 py-14 md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-24">
         <div>
           <Mark className="h-14 w-auto" title={site.name} />
-          <p className="mt-6 text-soft">{site.location}</p>
+          <a href={`mailto:${site.email}`} className="mt-6 inline-block py-1 text-soft hover:text-white">{site.email}</a>
+          <p className="mt-1 text-soft">{site.location}</p>
           <p className="mt-1 text-soft">© {new Date().getFullYear()} {site.name}</p>
         </div>
         <nav aria-label="Tools" className="flex flex-col gap-1">

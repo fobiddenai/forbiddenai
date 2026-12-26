@@ -52,7 +52,7 @@ Guidance for AI Agents:
 - [Services](https://www.forbiddenai.in/services): Software, AI, and consulting practices
 - [Approach](https://www.forbiddenai.in/approach): How we scope, build, and ship
 - [About](https://www.forbiddenai.in/about): Who we are
-- [Contact](https://www.forbiddenai.in/contact): How to reach us
+- [Contact](https://www.forbiddenai.in/contact): How to reach us (support@forbiddenai.in)
 - [Privacy](https://www.forbiddenai.in/privacy): Privacy policy and data handling principles
 
 ## Direct Tool Access

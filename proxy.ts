@@ -150,6 +150,7 @@ Website: https://www.forbiddenai.in/approach
 
 Get in touch with Forbidden AI for software development, technical consulting, or AI integration inquiries.
 
+- **Email:** support@forbiddenai.in
 - **Website:** https://www.forbiddenai.in/contact
 - **Location:** India · Working worldwide
 `,

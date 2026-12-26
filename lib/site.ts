@@ -2,6 +2,7 @@ export const site = {
   name: "Forbidden AI",
   legalName: "ForbiddenAI",
   url: "https://www.forbiddenai.in",
+  email: "support@forbiddenai.in",
   location: "India · working worldwide",
   tagline: "Built for what’s forbidden",
   lede: "We make software and AI for the work others turn away. Built in India, used anywhere.",
