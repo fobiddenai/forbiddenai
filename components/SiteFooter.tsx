@@ -1,39 +1,23 @@
 import Link from "next/link";
-import { Wordmark } from "@/components/Wordmark";
-import { nav, site } from "@/lib/site";
+import { Mark } from "@/components/Mark";
+import { nav, site, tools } from "@/lib/site";
 
 export function SiteFooter() {
+  const pages = [...nav, { href: "/privacy", label: "Privacy" }];
   return (
-    <footer className="mt-auto border-t border-white/10">
-      <div className="mx-auto flex max-w-[1400px] flex-col gap-8 px-6 py-8 md:flex-row md:items-end md:justify-between md:px-10 lg:px-16">
-        <div className="space-y-1">
-          <div className="-my-2 -ml-[7px] md:-ml-[9px]">
-            <Wordmark className="h-10 md:h-12 w-auto grayscale opacity-100" />
-          </div>
-          <p className="font-mono text-[0.7rem] tracking-[0.08em] text-white/45 uppercase">
-            {site.location}
-          </p>
+    <footer className="border-t border-line">
+      <div className="frame grid gap-12 py-14 md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-24">
+        <div>
+          <Mark className="h-14 w-auto" title={site.name} />
+          <p className="mt-6 text-soft">{site.location}</p>
+          <p className="mt-1 text-soft">© {new Date().getFullYear()} {site.name}</p>
         </div>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2 text-[0.8rem] text-white/55">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="transition-all duration-300 ease-out hover:text-white"
-            >
-              {item.label}
-            </Link>
-          ))}
-          <Link
-            href="/privacy"
-            className="transition-all duration-300 ease-out hover:text-white"
-          >
-            Privacy
-          </Link>
+        <nav aria-label="Tools" className="flex flex-col gap-1">
+          {tools.map((tool) => <Link key={tool.slug} href={tool.href} className="py-1.5 text-soft hover:text-white">{tool.name}</Link>)}
         </nav>
-        <p className="font-mono text-[0.7rem] text-white/35">
-          © {new Date().getFullYear()} {site.legalName}
-        </p>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-12 gap-y-1">
+          {pages.map((item) => <Link key={item.href} href={item.href} className="py-1.5 text-soft hover:text-white">{item.label}</Link>)}
+        </nav>
       </div>
     </footer>
   );

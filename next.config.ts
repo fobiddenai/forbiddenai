@@ -1,8 +1,22 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Lets Next infer the project folder even when other lockfiles sit above it.
+  turbopack: { root: __dirname },
   async headers() {
     return [
+      {
+        source: '/:folder(shots|brand|icons)/:file*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
+      {
+        source: '/((?!tools/erd-forge/app).*)',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        ],
+      },
       {
         // COEP/COOP only for the Vite SPA sub-path (wa-sqlite OPFS requirement).
         // The SSR landing page at /tools/erd-forge has NO COEP — Analytics works there.
@@ -16,6 +30,16 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
+  },
+  // Each tool can have its own subdomain. The canonical address stays on www, so search engines see one page.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: '/', has: [{ type: 'host', value: 'vanik.forbiddenai.in' }], destination: '/tools/vanik' },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   async redirects() {
     return [

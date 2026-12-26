@@ -2,7 +2,7 @@
 
 Studio site for [forbiddenai.in](https://forbiddenai.in) — software, consulting, and AI. Built in India, shipped worldwide.
 
-> *"We keep the useful parts. The rest stays forbidden."*
+> *"Built for what’s forbidden."*
 
 ---
 
@@ -31,11 +31,12 @@ forbiddenai/
 │   └── page.tsx          # Homepage
 ├── components/           # Reusable UI components
 │   ├── PageIntro.tsx     # Page headers, intro frames, and metadata tags
-│   ├── SectionRule.tsx   # Subtle horizontal dividers
+│   ├── Mark.tsx          # The 403 logo as a vector
+│   ├── OpeningScene.tsx  # Scroll-driven opening on the home page
+│   ├── scene403.ts       # The logo drawn in light (WebGL2 shader)
+│   ├── ToolShowcase.tsx  # Tools from lib/site.ts with real screens
 │   ├── SiteFooter.tsx    # Site-wide navigation footer
-│   ├── SiteHeader.tsx    # Sticky blurred header with brand wordmark
-│   ├── SlashMark.tsx     # Brand prohibition watermark SVG
-│   └── Wordmark.tsx      # Optimized Next.js brand logo
+│   ├── SiteHeader.tsx    # Sticky header and phone menu
 ├── lib/
 │   └── site.ts           # Single source of truth for copy, navigation, & meta
 └── public/

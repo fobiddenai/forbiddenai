@@ -9,6 +9,7 @@ for companies worldwide. We refuse hype, unsafe shortcuts, and theatre.
 
 ## Tools
 
+- [Vanik](https://www.forbiddenai.in/tools/vanik): GST billing app for small shops in India. Works without internet, in English, Hindi, Marathi and Gujarati. Coming soon: there is no download yet.
 - [ERD Forge](https://www.forbiddenai.in/tools/erd-forge): Free, local-first ERD modeling tool. Design database schemas visually, import SQL DDL, analyze query lineage. No account. No server. Data stays in your browser. Open source. Built by Forbidden AI.
 - [ERD Forge SQL Lineage Analyzer](https://www.forbiddenai.in/tools/erd-forge/sql-lineage): Free client-side SQL lineage visualizer for table and column-level lineage across 9 dialects (Snowflake, BigQuery, PostgreSQL, SQL Server, Redshift, MySQL, Oracle, Databricks, SQLite).
 

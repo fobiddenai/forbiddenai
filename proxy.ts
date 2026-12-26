@@ -16,6 +16,7 @@ We refuse hype, unsafe shortcuts, and theatre.
 
 ## Tools
 
+- [Vanik](https://www.forbiddenai.in/tools/vanik) — GST billing app for small shops in India. Coming soon.
 - [ERD Forge](https://www.forbiddenai.in/tools/erd-forge) — Free, local-first browser-based database schema designer and ERD modeling platform. Runs 100% in your browser using OPFS (SQLite WebAssembly).
 
 ## Company Links
@@ -26,6 +27,26 @@ We refuse hype, unsafe shortcuts, and theatre.
 - [Contact](https://www.forbiddenai.in/contact)
 - [Privacy Policy](https://www.forbiddenai.in/privacy)
 - [Agent Guidance](https://www.forbiddenai.in/llms.txt)
+`,
+
+  "/tools": `# Tools by Forbidden AI
+
+- [Vanik](https://www.forbiddenai.in/tools/vanik): GST billing app for small shops in India. Coming soon, not yet available to download.
+- [ERD Forge](https://www.forbiddenai.in/tools/erd-forge): Free, local-first database schema designer that runs in the browser.
+- [SQL Lineage Analyzer](https://www.forbiddenai.in/tools/erd-forge/sql-lineage): Free table and column-level SQL lineage in the browser.
+`,
+
+  "/tools/vanik": `# Vanik
+
+> GST billing app for small shops in India. Coming soon: there is no download yet.
+
+- Bills with CGST, SGST or IGST worked out, and bills without GST
+- Udhaar (customer dues), payments and WhatsApp reminders
+- Purchases, stock, expenses, cash and bank, and reports
+- Works without internet; books are kept on the phone
+- English, Hindi, Marathi and Gujarati
+- Reads items, customers and dues exported from Tally to Excel
+- Publisher: Forbidden AI (https://www.forbiddenai.in)
 `,
 
   "/tools/erd-forge": `# ERD Forge
@@ -157,6 +178,8 @@ const KNOWN_PATHS = new Set([
   "/contact",
   "/services",
   "/privacy",
+  "/tools",
+  "/tools/vanik",
   "/tools/erd-forge",
   "/tools/erd-forge/sql-lineage",
   "/tools/erd-forge/app",
@@ -175,8 +198,7 @@ function isKnownPath(pathname: string): boolean {
     normalized.startsWith("/_next") ||
     normalized.startsWith("/brand") ||
     normalized.startsWith("/icons") ||
-    normalized.startsWith("/logos") ||
-    normalized.startsWith("/tools")
+    normalized.startsWith("/shots")
   ) {
     return true;
   }
@@ -188,7 +210,7 @@ function normalizePath(pathname: string): string {
   return pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
 }
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const accept = request.headers.get("accept") ?? "";
   const wantsMarkdown = accept.includes("text/markdown");

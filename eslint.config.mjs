@@ -9,6 +9,7 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    "public/tools/**", // ERD Forge build, synced in
     "out/**",
     "build/**",
     "next-env.d.ts",

@@ -1,31 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Mark } from "@/components/Mark";
 import { PageFrame } from "@/components/PageIntro";
-import { SlashMark } from "@/components/SlashMark";
 
-export const metadata: Metadata = {
-  title: "Not found",
-};
+// Next adds noindex itself; saying it here replaces the "index" from the layout.
+export const metadata: Metadata = { title: "Not found", robots: { index: false, follow: true } };
 
 export default function NotFound() {
   return (
     <PageFrame>
-      <SlashMark className="mb-10 w-16 text-white/40" />
-      <p className="font-mono text-[0.72rem] tracking-[0.16em] text-white/45 uppercase">
-        404
-      </p>
-      <h1 className="mt-4 font-display text-4xl tracking-tight md:text-5xl">
-        This page is forbidden.
-      </h1>
-      <p className="mt-5 max-w-md text-white/60">
-        Or it never existed. Either way, it is not here.
-      </p>
-      <Link
-        href="/"
-        className="mt-10 inline-block border-b border-white/35 pb-0.5 text-sm hover:border-white"
-      >
-        Back to the studio
-      </Link>
+      <Mark className="mb-12 h-auto w-[min(60vw,20rem)]" />
+      <h1 className="display text-[clamp(2.8rem,7.4vw,7.5rem)]">This page is forbidden.</h1>
+      <p className="mt-6 text-lg text-soft">Or it never existed. Either way, it is not here.</p>
+      <Link href="/" className="button button-solid mt-10">Go to the home page</Link>
     </PageFrame>
   );
 }
