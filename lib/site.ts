@@ -18,12 +18,26 @@ export const nav = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-/** Everything we publish. Add a tool here and it appears on the home page, /tools, the footer and the sitemap. */
+/** ERD Forge itself stays on www: it keeps diagrams in the browser per address, so moving it would hide people's saved work. */
+export const erdForgeApp = `${site.url}/tools/erd-forge/app/`;
+
+/** Change this when page content changes; a date that moves on every build teaches crawlers to ignore it. */
+export const pagesUpdated = "2026-12-26";
+
+/**
+ * Everything we publish. Add a tool here and it appears on the home page, /tools and the footer.
+ * `href` is its public address; `path` is where its pages sit in app/. `pages` are the addresses under `href`,
+ * and next.config.ts, proxy.ts and the tool's sitemap.ts all follow them.
+ */
 export const tools = [
   {
     slug: "vanik",
     name: "Vanik",
-    href: "/tools/vanik",
+    host: "vanik.forbiddenai.in",
+    href: "https://vanik.forbiddenai.in",
+    path: "/tools/vanik",
+    pages: [""],
+    nav: [],
     status: "Coming soon",
     line: "GST billing for small shops",
     description:
@@ -32,7 +46,14 @@ export const tools = [
   {
     slug: "erd-forge",
     name: "ERD Forge",
-    href: "/tools/erd-forge",
+    host: "erd-forge.forbiddenai.in",
+    href: "https://erd-forge.forbiddenai.in",
+    path: "/tools/erd-forge",
+    pages: ["", "/sql-lineage"],
+    nav: [
+      { href: "https://erd-forge.forbiddenai.in/sql-lineage", label: "SQL lineage" },
+      { href: erdForgeApp, label: "Open the app" },
+    ],
     status: "Free and open source",
     line: "Database design in your browser",
     description:
@@ -102,3 +123,9 @@ export const approachSteps = [
     body: "We deploy, hand over cleanly, and you own the code and the repo. Stay on for the next iteration if you want. Leave any time if you don’t.",
   },
 ] as const;
+
+export function toolSitemap(slug: (typeof tools)[number]["slug"]) {
+  return tools
+    .filter((tool) => tool.slug === slug)
+    .flatMap((tool) => tool.pages.map((page) => ({ url: `${tool.href}${page}`, lastModified: pagesUpdated })));
+}

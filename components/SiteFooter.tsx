@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { Mark } from "@/components/Mark";
+import { SiteLink } from "@/components/SiteLink";
 import { nav, site, tools } from "@/lib/site";
 
 export function SiteFooter() {
@@ -14,10 +14,10 @@ export function SiteFooter() {
           <p className="mt-1 text-soft">© {new Date().getFullYear()} {site.name}</p>
         </div>
         <nav aria-label="Tools" className="flex flex-col gap-1">
-          {tools.map((tool) => <Link key={tool.slug} href={tool.href} className="py-1.5 text-soft hover:text-white">{tool.name}</Link>)}
+          {tools.map((tool) => <SiteLink key={tool.slug} href={tool.href} className="py-1.5 text-soft hover:text-white">{tool.name}</SiteLink>)}
         </nav>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-12 gap-y-1">
-          {pages.map((item) => <Link key={item.href} href={item.href} className="py-1.5 text-soft hover:text-white">{item.label}</Link>)}
+          {pages.map((item) => <SiteLink key={item.href} href={item.href} className="py-1.5 text-soft hover:text-white">{item.label}</SiteLink>)}
         </nav>
       </div>
     </footer>

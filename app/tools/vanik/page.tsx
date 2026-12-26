@@ -3,13 +3,16 @@ import Image from "next/image";
 import { PageFrame, PageIntro } from "@/components/PageIntro";
 import { site } from "@/lib/site";
 
+const home = "https://vanik.forbiddenai.in";
+
 const description =
   "GST billing app for small shops in India. Make bills, track udhaar, stock and daily cash on your phone, even without internet. In English, Hindi, Marathi and Gujarati.";
 
 export const metadata: Metadata = {
   title: "Vanik: GST billing app for small shops",
   description,
-  alternates: { canonical: "/tools/vanik" },
+  alternates: { canonical: home },
+  openGraph: { type: "website", locale: "en_IN", siteName: site.name, url: home, images: "/opengraph-image.png" },
 };
 
 const jsonLd = {
@@ -19,7 +22,7 @@ const jsonLd = {
   applicationCategory: "BusinessApplication",
   operatingSystem: "Android, iOS",
   description,
-  url: `${site.url}/tools/vanik`,
+  url: home,
   inLanguage: ["en", "hi", "mr", "gu"],
   author: { "@id": `${site.url}/#organization`, "@type": "Organization", name: site.name, url: site.url },
 };

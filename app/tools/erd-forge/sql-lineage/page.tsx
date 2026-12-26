@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PageFrame } from "@/components/PageIntro";
-import { site } from "@/lib/site";
+import { erdForgeApp, site } from "@/lib/site";
+
+const home = "https://erd-forge.forbiddenai.in";
 
 export const metadata: Metadata = {
   title: "SQL Lineage Analyzer Online — Free Column-Level SQL Visualizer",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     title: "SQL Lineage Analyzer Online — ERD Forge by Forbidden AI",
     description:
       "Free browser-based SQL lineage visualizer. Trace column-level lineage, CTEs, and table dependencies across 9 SQL dialects with zero server uploads. Export PNG, SVG, and CSV.",
-    url: `${site.url}/tools/erd-forge/sql-lineage`,
+    url: `${home}/sql-lineage`,
     siteName: site.name,
     type: "website",
     images: "/opengraph-image.png",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
       "Column-level SQL lineage & CTE dependency diagrams in your browser via WebAssembly. Zero uploads. No account.",
   },
   alternates: {
-    canonical: `${site.url}/tools/erd-forge/sql-lineage`,
+    canonical: `${home}/sql-lineage`,
   },
   keywords: [
     "sql lineage analyzer online",
@@ -167,8 +168,8 @@ const jsonLd = {
         name: "Forbidden AI",
         url: site.url,
       },
-      url: `${site.url}/tools/erd-forge/sql-lineage`,
-      downloadUrl: `${site.url}/tools/erd-forge/app/?mode=lineage`,
+      url: `${home}/sql-lineage`,
+      downloadUrl: `${erdForgeApp}?mode=lineage`,
       isAccessibleForFree: true,
     },
     {
@@ -215,19 +216,19 @@ export default function SqlLineagePage() {
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
-              href="/tools/erd-forge/app/?mode=lineage"
+              href={`${erdForgeApp}?mode=lineage`}
               rel="noopener"
               className="button button-solid"
             >
               <span>Open SQL Lineage Analyzer</span>
             </a>
 
-            <Link
-              href="/tools/erd-forge"
+            <a
+              href={home}
               className="button"
             >
               <span>ERD Schema Designer</span>
-            </Link>
+            </a>
 
             <a
               href="https://github.com/fobiddenai/erd-forge"
@@ -274,7 +275,7 @@ export default function SqlLineagePage() {
             {dialects.map((dialect) => (
               <a
                 key={dialect.id}
-                href={`/tools/erd-forge/app/?mode=lineage&dialect=${dialect.id}`}
+                href={`${erdForgeApp}?mode=lineage&dialect=${dialect.id}`}
                 rel="noopener"
                 className="flex min-h-14 items-center rounded-2xl border border-line px-5 py-3 text-white/80 transition-colors duration-200 hover:border-white/45 hover:text-white"
               >
@@ -297,7 +298,7 @@ export default function SqlLineagePage() {
               </h2>
             </div>
             <a
-              href="/tools/erd-forge/app/?mode=lineage"
+              href={`${erdForgeApp}?mode=lineage`}
               rel="noopener"
               className="text-sm text-soft transition-all duration-300 ease-out hover:text-white"
             >
@@ -394,18 +395,18 @@ export default function SqlLineagePage() {
 
             <div className="mt-8 flex flex-col gap-3">
               <a
-                href="/tools/erd-forge/app/?mode=lineage"
+                href={`${erdForgeApp}?mode=lineage`}
                 rel="noopener"
                 className="button button-solid"
               >
                 <span>Launch SQL Lineage Analyzer</span>
               </a>
-              <Link
-                href="/tools/erd-forge"
+              <a
+                href={home}
                 className="button"
               >
                 <span>Explore ERD Forge Schema Designer</span>
-              </Link>
+              </a>
             </div>
           </div>
         </section>

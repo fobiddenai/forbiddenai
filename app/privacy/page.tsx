@@ -27,7 +27,7 @@ export default function PrivacyPage() {
           <p>
             Developer tools published by Forbidden AI — including{" "}
             <Link
-              href="/tools/erd-forge"
+              href="https://erd-forge.forbiddenai.in"
               className="text-white underline underline-offset-4 decoration-white/40 hover:decoration-white"
             >
               ERD Forge

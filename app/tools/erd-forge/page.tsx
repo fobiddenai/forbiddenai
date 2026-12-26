@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { PageFrame } from "@/components/PageIntro";
-import { site } from "@/lib/site";
+import { erdForgeApp, site } from "@/lib/site";
+
+const home = "https://erd-forge.forbiddenai.in";
 
 export const metadata: Metadata = {
   title: "ERD Forge — Free Browser-Based Database Schema Designer",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
     title: "ERD Forge — Free Browser-Based Database Schema Designer",
     description:
       "Local-first ERD tool. Import SQL DDL, visualize relationships, analyze query lineage — all in the browser. No sign-up. Built by Forbidden AI.",
-    url: `${site.url}/tools/erd-forge`,
+    url: home,
     siteName: site.name,
     type: "website",
     images: "/opengraph-image.png",
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
       "No sign-up. No server. Your data stays on your device. Built by Forbidden AI.",
   },
   alternates: {
-    canonical: `${site.url}/tools/erd-forge`,
+    canonical: home,
   },
   keywords: [
     "ERD tool",
@@ -73,8 +74,8 @@ const jsonLd = {
     name: "Forbidden AI",
     url: site.url,
   },
-  url: `${site.url}/tools/erd-forge`,
-  downloadUrl: `${site.url}/tools/erd-forge/app/`,
+  url: home,
+  downloadUrl: erdForgeApp,
   softwareVersion: "0.1.0",
   isAccessibleForFree: true,
 };
@@ -142,19 +143,19 @@ export default function ERDForgeLandingPage() {
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
-              href="/tools/erd-forge/app/"
+              href={erdForgeApp}
               rel="noopener"
               className="button button-solid"
             >
               <span>Open ERD Forge</span>
             </a>
 
-            <Link
-              href="/tools/erd-forge/sql-lineage"
+            <a
+              href={`${home}/sql-lineage`}
               className="button"
             >
               <span>SQL Lineage Analyzer</span>
-            </Link>
+            </a>
 
             <a
               href="https://github.com/fobiddenai/erd-forge"
@@ -194,7 +195,7 @@ export default function ERDForgeLandingPage() {
               </h2>
             </div>
             <a
-              href="/tools/erd-forge/app/"
+              href={erdForgeApp}
               rel="noopener"
               className="text-sm text-soft transition-all duration-300 ease-out hover:text-white"
             >
@@ -265,12 +266,12 @@ export default function ERDForgeLandingPage() {
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-soft">
               ERD Forge was designed and built by{" "}
-              <Link
-                href="/"
+              <a
+                href={site.url}
                 className="text-white underline underline-offset-4 decoration-white/40 hover:decoration-white"
               >
                 Forbidden AI
-              </Link>
+              </a>
               , a software studio in India that builds production software, AI integrations,
               and internal tools. We open-source tools when we build something we use ourselves.
             </p>
@@ -278,18 +279,18 @@ export default function ERDForgeLandingPage() {
 
           <div className="flex flex-col gap-4 sm:flex-row md:justify-end">
             <a
-              href="/tools/erd-forge/app/"
+              href={erdForgeApp}
               rel="noopener"
               className="button button-solid"
             >
               <span>Launch ERD Forge</span>
             </a>
-            <Link
-              href="/contact"
+            <a
+              href={`${site.url}/contact`}
               className="button"
             >
               <span>Contact Studio</span>
-            </Link>
+            </a>
           </div>
         </section>
       </PageFrame>

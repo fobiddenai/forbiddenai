@@ -37,6 +37,7 @@ forbiddenai/
 │   ├── ToolShowcase.tsx  # Tools from lib/site.ts with real screens
 │   ├── SiteFooter.tsx    # Site-wide navigation footer
 │   ├── SiteHeader.tsx    # Sticky header and phone menu
+│   ├── SiteLink.tsx      # Links to studio pages that also work from a tool's subdomain
 ├── lib/
 │   └── site.ts           # Single source of truth for copy, navigation, & meta
 └── public/
@@ -94,6 +95,14 @@ npx tsc --noEmit
 ## Content & Copy
 
 All site text, service descriptions, navigation links, and company metadata are centralized in [`lib/site.ts`](lib/site.ts). To update copy or add navigation items, modify the exported structures in that file.
+
+---
+
+## Tool subdomains
+
+Each tool in `lib/site.ts` has its own subdomain, such as `vanik.forbiddenai.in`. Its pages sit in `app/tools/<slug>/`; `next.config.ts` serves them on the subdomain and redirects the old `www` addresses there. To add a page to a tool, add it to that tool's `pages`. The ERD Forge app stays at `www.forbiddenai.in/tools/erd-forge/app/`, because browsers keep saved diagrams per address.
+
+To try a subdomain locally: `curl -H "Host: vanik.forbiddenai.in" http://localhost:3000/`. Without that header, open `/tools/vanik` directly.
 
 ---
 
