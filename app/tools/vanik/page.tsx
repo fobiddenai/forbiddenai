@@ -1,28 +1,27 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PageFrame, PageIntro } from "@/components/PageIntro";
+import { ComingSoon, faqData, Faqs, JobLinks, JsonLd, Points } from "@/components/VanikParts";
 import { site } from "@/lib/site";
-
-const home = "https://vanik.forbiddenai.in";
+import { tallyNotice, vanikFaqs, vanikHome, vanikPromise } from "@/lib/vanik";
 
 const description =
-  "GST billing app for small shops in India. Make bills, track udhaar, stock and daily cash on your phone, even without internet. In English, Hindi, Marathi and Gujarati.";
+  "Keep Tally and carry your business on your phone. GST bills, udhar khata, stock and daily cash, even without internet, with the entries sent on to TallyPrime.";
 
 export const metadata: Metadata = {
-  title: "Vanik: GST billing app for small shops",
+  title: { absolute: "Vanik: GST billing app that works with your Tally" },
   description,
-  alternates: { canonical: home },
-  openGraph: { type: "website", locale: "en_IN", siteName: site.name, url: home, images: "/opengraph-image.png" },
+  alternates: { canonical: vanikHome },
+  openGraph: { type: "website", locale: "en_IN", siteName: site.name, url: vanikHome, images: "/opengraph-image.png" },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
+const app = {
   "@type": "SoftwareApplication",
   name: "Vanik",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Android, iOS",
   description,
-  url: home,
+  url: vanikHome,
   inLanguage: ["en", "hi", "mr", "gu"],
   author: { "@id": `${site.url}/#organization`, "@type": "Organization", name: site.name, url: site.url },
 };
@@ -50,20 +49,26 @@ const parts = [
 
 const more = [
   { title: "No internet needed", body: "Your books are kept on your phone. Billing carries on when the network doesn’t." },
-  { title: "Bring your Tally lists", body: "Export items, customers and dues from Tally to Excel, and Vanik reads them in." },
   { title: "More than one business", body: "Each has its own books, bill numbers and stock on the same phone." },
-  { title: "Back up to a file", body: "Save everything to one file and open it on a new phone." },
+  { title: "Back up to a file", body: "Save everything to one file, lock it with a code, and open it on a new phone." },
+  { title: "Your CA gets what they need", body: "GST on sales and purchases in an Excel file, and the entries in Tally if you use it." },
 ];
 
 export default function VanikPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={[app, faqData(vanikFaqs)]} />
       <PageFrame>
-        <PageIntro title="Vanik. Your shop’s books, on your phone." lede="GST bills, udhaar, stock and daily cash for small shops in India." />
-        <p className="mt-10 inline-block rounded-2xl bg-[#1b1650] px-6 py-4 text-lg">
-          Coming soon. There’s nothing to download yet; the app will be offered here when it’s ready.
-        </p>
+        <PageIntro title={vanikPromise} lede="Vanik is a GST billing app for shops and traders in India. You bill, collect and check stock on your phone. Your accountant stays in Tally, and the entries get there by themselves." />
+        <ComingSoon />
+
+        <section data-gap aria-labelledby="tally" className="rounded-[2rem] bg-panel px-6 py-12 md:px-14 md:py-20">
+          <h2 id="tally" className="display text-[clamp(2.4rem,5vw,5rem)]">Nobody has to leave Tally.</h2>
+          <div className="mt-8 grid gap-8 text-lg leading-relaxed text-soft md:grid-cols-2 md:gap-16">
+            <p>Tally sits on the office computer, and you don’t. Vanik brings your items, customers and old bills to your phone, and carries on from your last bill number.</p>
+            <p>New sales, purchases and payments go to TallyPrime when your phone and the computer are on the same Wi-Fi. Your accountant works as before. <a href={`${vanikHome}/tally-on-mobile`} className="text-ice underline decoration-violet decoration-2 underline-offset-4 hover:text-white">See how it works with Tally</a>.</p>
+          </div>
+        </section>
 
         {parts.map((part, index) => (
           <section key={part.title} data-gap className="grid items-center gap-10 md:grid-cols-2 md:gap-20">
@@ -76,16 +81,11 @@ export default function VanikPage() {
         ))}
 
         <section data-gap aria-label="Also in Vanik">
-          <dl className="grid gap-x-16 gap-y-10 md:grid-cols-2">
-            {more.map((item) => (
-              <div key={item.title} className="border-t border-line pt-6">
-                <dt className="font-display text-3xl font-bold tracking-tight">{item.title}</dt>
-                <dd className="mt-3 max-w-[46ch] text-lg leading-relaxed text-soft">{item.body}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-14 text-soft">Screens show made-up shops and customers.</p>
+          <Points items={more} />
         </section>
+        <JobLinks title="What do you need done?" />
+        <Faqs title="Questions" items={vanikFaqs} />
+        <p className="mt-20 max-w-[70ch] text-soft">Screens show made-up shops and customers. {tallyNotice}</p>
       </PageFrame>
     </>
   );

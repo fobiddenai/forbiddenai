@@ -48,10 +48,9 @@ export default function PrivacyPage() {
           </h2>
           <p>
             On our public informational website ({site.url.replace("https://", "")}), we
-            collect minimal, privacy-preserving performance metrics using Vercel Analytics
-            and Speed Insights. These measurements do not collect personal identifiers,
-            cross-site tracking IDs, or IP-based profiling. They exist solely to diagnose
-            broken pages, optimize Core Web Vitals, and maintain platform reliability.
+            run no analytics or tracking scripts, and our server keeps no record of who visits.
+            Cloudflare, which delivers the site and protects it from attacks, handles each
+            request on the way, including its IP address.
           </p>
 
           <h2 className="pt-6 font-display text-3xl font-bold tracking-tight text-ice">

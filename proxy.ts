@@ -1,5 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { site, tools } from "@/lib/site";
+import { tallyNotice, vanikFaqs, vanikHome, vanikPages, vanikPromise, type VanikPage } from "@/lib/vanik";
+
+const vanikMarkdown = (page: VanikPage) => `# ${page.title}
+
+> ${page.lede}
+
+${page.steps.map((step, index) => `${index + 1}. **${step.title}**: ${step.body}`).join("\n")}
+
+${page.points.map((point) => `- **${point.title}**: ${point.body}`).join("\n")}
+
+${page.faqs.map((item) => `**${item.question}** ${item.answer}`).join("\n\n")}
+
+Vanik is coming soon; there is no download yet. ${tallyNotice}
+`;
 
 const MARKDOWN_PAGES: Record<string, string> = {
   "/": `# Forbidden AI
@@ -17,7 +31,7 @@ We refuse hype, unsafe shortcuts, and theatre.
 
 ## Tools
 
-- [Vanik](https://vanik.forbiddenai.in) — GST billing app for small shops in India. Coming soon.
+- [Vanik](https://vanik.forbiddenai.in) — GST billing app for shops in India that works next to Tally. Coming soon.
 - [ERD Forge](https://erd-forge.forbiddenai.in) — Free, local-first browser-based database schema designer and ERD modeling platform. Runs 100% in your browser using OPFS (SQLite WebAssembly).
 
 ## Company Links
@@ -32,23 +46,35 @@ We refuse hype, unsafe shortcuts, and theatre.
 
   "/tools": `# Tools by Forbidden AI
 
-- [Vanik](https://vanik.forbiddenai.in): GST billing app for small shops in India. Coming soon, not yet available to download.
+- [Vanik](https://vanik.forbiddenai.in): GST billing app for shops in India that works next to Tally. Coming soon, not yet available to download.
 - [ERD Forge](https://erd-forge.forbiddenai.in): Free, local-first database schema designer that runs in the browser.
 - [SQL Lineage Analyzer](https://erd-forge.forbiddenai.in/sql-lineage): Free table and column-level SQL lineage in the browser.
 `,
 
   "/tools/vanik": `# Vanik
 
-> GST billing app for small shops in India. Coming soon: there is no download yet.
+> ${vanikPromise} A GST billing app for shops and traders in India that works next to TallyPrime. Coming soon: there is no download yet.
 
 - Bills with CGST, SGST or IGST worked out, and bills without GST
 - Udhaar (customer dues), payments and WhatsApp reminders
 - Purchases, stock, expenses, cash and bank, and reports
+- Reads items, customers and old bills from TallyPrime, and sends new entries to it, over the same Wi-Fi
 - Works without internet; books are kept on the phone
 - English, Hindi, Marathi and Gujarati
-- Reads items, customers and dues exported from Tally to Excel
 - Publisher: Forbidden AI (https://www.forbiddenai.in)
+
+## Pages
+
+${vanikPages.map((page) => `- [${page.label}](${vanikHome}/${page.slug}): ${page.description}`).join("\n")}
+
+## Questions
+
+${vanikFaqs.map((item) => `**${item.question}** ${item.answer}`).join("\n\n")}
+
+${tallyNotice}
 `,
+
+  ...Object.fromEntries(vanikPages.map((page) => [`/tools/vanik/${page.slug}`, vanikMarkdown(page)])),
 
   "/tools/erd-forge": `# ERD Forge
 
@@ -164,7 +190,7 @@ Forbidden AI is committed to privacy-by-design and transparent data handling.
 
 1. **Local-First Tools**: Developer tools like ERD Forge run entirely inside the user's browser using WebAssembly and Origin Private File System (OPFS). No schema data, SQL queries, or diagrams are transmitted to our servers.
 2. **Zero Unnecessary Tracking**: We do not sell personal data or deploy invasive cross-site advertising trackers.
-3. **Telemetry & Analytics**: The public marketing site uses minimal, privacy-preserving performance metrics (Vercel Analytics) solely to maintain uptime and speed.
+3. **No Analytics**: The public website runs no analytics or tracking scripts, and our server keeps no record of visits. Cloudflare delivers the site and handles each request on the way, including its IP address.
 4. **Contact**: For privacy inquiries, reach us at https://www.forbiddenai.in/contact.
 
 Effective Date: October 2026
@@ -182,6 +208,7 @@ const KNOWN_PATHS = new Set([
   "/privacy",
   "/tools",
   "/tools/vanik",
+  ...vanikPages.map((page) => `/tools/vanik/${page.slug}`),
   "/tools/erd-forge",
   "/tools/erd-forge/sql-lineage",
   "/tools/erd-forge/app",
@@ -245,7 +272,7 @@ export function proxy(request: NextRequest) {
         "## Available Links & Resources",
         "",
         "- [Home](https://www.forbiddenai.in/) — Forbidden AI overview and practices",
-        "- [Vanik](https://vanik.forbiddenai.in) — GST billing app for small shops in India",
+        "- [Vanik](https://vanik.forbiddenai.in) — GST billing app that works next to Tally",
         "- [ERD Forge](https://erd-forge.forbiddenai.in) — Free browser-based database schema designer",
         "- [Services](https://www.forbiddenai.in/services) — Software, consulting, and AI practices",
         "- [About](https://www.forbiddenai.in/about) — Who we are",

@@ -7,6 +7,8 @@ const toolHosts = tools.map((tool) => tool.host);
 const onToolHost = [{ type: 'host' as const, value: hosts(toolHosts) }];
 
 const nextConfig: NextConfig = {
+  // Our own server runs this folder alone, without node_modules. Vercel makes its own.
+  output: process.env.VERCEL ? undefined : 'standalone',
   // Lets Next infer the project folder even when other lockfiles sit above it.
   turbopack: { root: __dirname },
   async headers() {

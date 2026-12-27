@@ -12,8 +12,7 @@ Studio site for [forbiddenai.in](https://forbiddenai.in) — software, consultin
 - **Library**: [React 19](https://react.dev/)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Observability**: [@vercel/analytics](https://vercel.com/analytics) & [@vercel/speed-insights](https://vercel.com/speed-insights)
-- **Hosting**: [Vercel](https://vercel.com/)
+- **Hosting**: our own server, with [Caddy](https://caddyserver.com/) for https
 
 ---
 
@@ -108,6 +107,5 @@ To try a subdomain locally: `curl -H "Host: vanik.forbiddenai.in" http://localho
 
 ## Deployment
 
-This site is optimized for deployment on [Vercel](https://vercel.com/):
-- **Automatic Image Optimization**: Logo and assets are served in modern formats (AVIF/WebP) via edge CDN.
-- **Core Web Vitals Monitoring**: Vercel Speed Insights and Analytics track real-world performance out of the box.
+The site runs on our own server as a Next.js standalone build (`output: 'standalone'`), behind Caddy.
+It still builds on [Vercel](https://vercel.com/) too; analytics load only there.

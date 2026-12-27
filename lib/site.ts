@@ -1,3 +1,5 @@
+import { vanikHome, vanikPages } from "./vanik";
+
 export const site = {
   name: "Forbidden AI",
   legalName: "ForbiddenAI",
@@ -22,7 +24,7 @@ export const nav = [
 export const erdForgeApp = `${site.url}/tools/erd-forge/app/`;
 
 /** Change this when page content changes; a date that moves on every build teaches crawlers to ignore it. */
-export const pagesUpdated = "2026-12-26";
+export const pagesUpdated = "2026-12-27";
 
 /**
  * Everything we publish. Add a tool here and it appears on the home page, /tools and the footer.
@@ -36,12 +38,12 @@ export const tools = [
     host: "vanik.forbiddenai.in",
     href: "https://vanik.forbiddenai.in",
     path: "/tools/vanik",
-    pages: [""],
-    nav: [],
+    pages: ["", ...vanikPages.map((page) => `/${page.slug}`)],
+    nav: vanikPages.slice(0, 3).map((page) => ({ href: `${vanikHome}/${page.slug}`, label: page.label })),
     status: "Coming soon",
-    line: "GST billing for small shops",
+    line: "Your business in your hand, next to Tally",
     description:
-      "Bills, udhaar, stock and daily cash on one phone. Works without internet, in English, Hindi, Marathi and Gujarati.",
+      "GST bills, udhaar, stock and daily cash on your phone, with the entries sent on to Tally. Works without internet, in English, Hindi, Marathi and Gujarati.",
   },
   {
     slug: "erd-forge",
