@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { PageFrame, PageIntro } from "@/components/PageIntro";
-import { ComingSoon, faqData, Faqs, JobLinks, JsonLd, Points } from "@/components/VanikParts";
+import { VanikAsk } from "@/components/VanikAsk";
+import { faqData, Faqs, JobLinks, JsonLd, Points } from "@/components/VanikParts";
 import { site } from "@/lib/site";
 import { tallyNotice, vanikHome, vanikPages } from "@/lib/vanik";
 
@@ -50,7 +51,7 @@ export default async function VanikJobPage(props: Props) {
           <a href={vanikHome} className="hover:text-white">Vanik</a> <span aria-hidden="true">/</span> <span aria-current="page">{page.label}</span>
         </nav>
         <PageIntro title={page.heading} lede={page.lede} />
-        <ComingSoon hindi={hindi} />
+        <VanikAsk hindi={hindi} />
 
         <section data-gap aria-labelledby="how" className="grid items-center gap-12 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-20">
           <div>

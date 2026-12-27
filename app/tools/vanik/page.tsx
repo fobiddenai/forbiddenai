@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PageFrame, PageIntro } from "@/components/PageIntro";
-import { ComingSoon, faqData, Faqs, JobLinks, JsonLd, Points } from "@/components/VanikParts";
+import { VanikAsk } from "@/components/VanikAsk";
+import { faqData, Faqs, JobLinks, JsonLd, Points } from "@/components/VanikParts";
 import { site } from "@/lib/site";
 import { tallyNotice, vanikFaqs, vanikHome, vanikPromise } from "@/lib/vanik";
 
@@ -60,7 +61,7 @@ export default function VanikPage() {
       <JsonLd data={[app, faqData(vanikFaqs)]} />
       <PageFrame>
         <PageIntro title={vanikPromise} lede="Vanik is a GST billing app for shops and traders in India. You bill, collect and check stock on your phone. Your accountant stays in Tally, and the entries get there by themselves." />
-        <ComingSoon />
+        <VanikAsk />
 
         <section data-gap aria-labelledby="tally" className="rounded-[2rem] bg-panel px-6 py-12 md:px-14 md:py-20">
           <h2 id="tally" className="display text-[clamp(2.4rem,5vw,5rem)]">Nobody has to leave Tally.</h2>

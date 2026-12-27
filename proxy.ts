@@ -191,7 +191,8 @@ Forbidden AI is committed to privacy-by-design and transparent data handling.
 1. **Local-First Tools**: Developer tools like ERD Forge run entirely inside the user's browser using WebAssembly and Origin Private File System (OPFS). No schema data, SQL queries, or diagrams are transmitted to our servers.
 2. **Zero Unnecessary Tracking**: We do not sell personal data or deploy invasive cross-site advertising trackers.
 3. **No Analytics**: The public website runs no analytics or tracking scripts, and our server keeps no record of visits. Cloudflare delivers the site and handles each request on the way, including its IP address.
-4. **Contact**: For privacy inquiries, reach us at https://www.forbiddenai.in/contact.
+4. **Vanik Waiting List**: If you ask to be told when Vanik is ready, we keep your mobile number, city, the page and the time, only to tell you about Vanik. Write to us and we delete them.
+5. **Contact**: For privacy inquiries, reach us at https://www.forbiddenai.in/contact.
 
 Effective Date: October 2026
 Website: https://www.forbiddenai.in/privacy

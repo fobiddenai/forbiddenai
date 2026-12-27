@@ -53,6 +53,17 @@ export default function PrivacyPage() {
             request on the way, including its IP address.
           </p>
 
+          <h2 id="vanik" className="scroll-mt-28 pt-6 font-display text-3xl font-bold tracking-tight text-ice">
+            Vanik Waiting List
+          </h2>
+          <p>
+            If you ask us to tell you when Vanik is ready, we keep your mobile number, your
+            city, the page you asked from and the time. We use them only to tell you about
+            Vanik, and we don’t sell them or give them to advertisers. They are kept on our
+            server in India, and a copy reaches our own mailbox by email through Cloudflare and Google.
+            Write to {site.email} at any time and we will delete them.
+          </p>
+
           <h2 className="pt-6 font-display text-3xl font-bold tracking-tight text-ice">
             Communications & Inquiries
           </h2>

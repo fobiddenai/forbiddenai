@@ -199,7 +199,7 @@ export const vanikPages: VanikPage[] = [
       { question: "GST bill kaise banaye?", answer: "Customer chuniye, maal aur quantity daliye. Vanik GST rate ke hisab se tax jod kar bill bana deta hai, jise aap print ya share kar sakte hain." },
       { question: "Kya bina GST number ke bill bana sakte hain?", answer: "Haan. Setup mein “registered nahi” chuniye. Bill bina tax ke banega." },
       { question: "Kya internet zaroori hai?", answer: "Nahi. Bill, udhar aur stock bina internet ke chalte hain." },
-      { question: "App kab milega?", answer: "Vanik jald aa raha hai. Abhi download nahi hai; taiyar hone par isi website par milega." },
+      { question: "App kab milega?", answer: "Vanik jald aa raha hai. Abhi download nahi hai. Is page par apna number dijiye, taiyar hote hi hum batayenge." },
     ],
     related: ["gst-billing-app", "udhar-khata", "tally-on-mobile"],
   },
@@ -207,7 +207,7 @@ export const vanikPages: VanikPage[] = [
 
 export const vanikFaqs = [
   { question: "Is Vanik a replacement for Tally?", answer: "It doesn’t have to be. Vanik gives you your business on your phone, and your accountant can stay in TallyPrime. If you don’t use Tally, Vanik works by itself." },
-  { question: "When can I get the app?", answer: "It is coming soon, and there is no download yet. It will be offered on this page when it’s ready." },
+  { question: "When can I get the app?", answer: "It is coming soon, and there is no download yet. Leave your number on this page and we’ll tell you when it’s ready." },
   { question: "Where are my books kept?", answer: "On your phone. You can save everything to one file, lock it with a code, and open it on a new phone." },
   { question: "Which languages does it have?", answer: "English, Hindi, Marathi and Gujarati, chosen separately for the app and for the bills you print." },
 ];

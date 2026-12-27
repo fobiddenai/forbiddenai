@@ -2,14 +2,6 @@ import { vanikHome, vanikPages, type VanikPage } from "@/lib/vanik";
 
 const link = "underline decoration-violet decoration-2 underline-offset-4 hover:text-white";
 
-export function ComingSoon({ hindi = false }: { hindi?: boolean }) {
-  return (
-    <p className="mt-10 inline-block rounded-2xl bg-[#1b1650] px-6 py-4 text-lg">
-      {hindi ? "Jald aa raha hai. Abhi download nahi hai; taiyar hone par yahin milega." : "Coming soon. There’s nothing to download yet; the app will be offered here when it’s ready."}
-    </p>
-  );
-}
-
 export function Points({ items }: { items: VanikPage["points"] }) {
   return (
     <dl className="grid gap-x-16 gap-y-10 md:grid-cols-2">
